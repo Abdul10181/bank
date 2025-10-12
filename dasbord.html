@@ -1,45 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MyBank</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyBank | Dashboard</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans">
-  <nav class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white shadow-md fixed w-full z-50">
-    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-      <a href="#" class="flex items-center space-x-3">
-        <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="Logo" />
-        <span class="self-center text-2xl font-bold tracking-wide">MyBank</span>
-      </a>
-      <div class="hidden md:flex space-x-8">
-        <a href="./index.html" class="hover:text-emerald-300 transition">Home</a>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100 text-gray-900 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white/30 backdrop-blur-md fixed w-full z-50 shadow-md border-b border-white/20">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <div class="flex items-center space-x-2">
+        <img src="https://flowbite.com/docs/images/logo.svg" class="h-8" alt="logo">
+        <span class="text-2xl font-bold text-indigo-700">MyBank</span>
+      </div>
+      <div class="flex space-x-6 font-medium">
+        <a href="./index.html" class="hover:text-indigo-600 transition">Home</a>
+        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition">Logout</button>
       </div>
     </div>
   </nav>
-  <section id="home" class="min-h-screen py-28 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white">
-    <h2 id="head" class="text-4xl font-bold mb-12 text-center text-yellow-200">Welcome</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto px-6">
-      <div class="p-6 bg-white rounded-2xl shadow-lg text-center text-gray-800">
-        <h3 class="text-2xl font-bold mb-4 text-green-600">Deposit</h3>
-        <input type="number" id="depositAmount" placeholder="Enter amount" 
-               class="w-full p-2 border rounded-lg mb-4">
-        <button onclick="deposit()" 
-                class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg">Deposit</button>
-      </div>
-      <div class="p-6 bg-white rounded-2xl shadow-lg text-center text-gray-800">
-        <h3 class="text-2xl font-bold mb-4 text-red-600">Withdraw</h3>
-        <input type="number" id="withdrawAmount" placeholder="Enter amount" 
-               class="w-full p-2 border rounded-lg mb-4">
-        <button onclick="withdraw()" 
-                class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg">Withdraw</button>
+
+  <!-- Welcome Section -->
+  <section class="min-h-screen pt-28 px-6">
+    <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center text-indigo-800">Welcome, <span id="userName" class="text-emerald-500">User</span></h2>
+
+    <!-- Balance Card -->
+    <div class="max-w-md mx-auto mb-12">
+      <div class="bg-white/20 backdrop-blur-lg rounded-3xl shadow-2xl p-6 text-center animate-fade-in">
+        <h3 class="text-xl text-gray-200 mb-2">Current Balance</h3>
+        <p id="balance" class="text-4xl font-bold text-emerald-400">₹0</p>
       </div>
     </div>
-    <div class="max-w-5xl mx-auto mt-12 px-6">
-      <h3 class="text-2xl font-bold mb-4 text-white">Transaction History</h3>
-      <div class="overflow-x-auto">
-        <table class="min-w-full bg-white rounded-lg shadow-lg">
+
+    <!-- Deposit & Withdraw Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+      <!-- Deposit -->
+      <div class="bg-white/20 backdrop-blur-lg shadow-2xl rounded-3xl p-6 text-center">
+        <h3 class="text-2xl font-bold mb-4 text-green-600">Deposit</h3>
+        <input type="number" id="depositAmount" placeholder="Enter amount" 
+               class="w-full p-3 rounded-lg border border-white/30 bg-white/20 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-emerald-400 outline-none mb-4">
+        <button onclick="deposit()" 
+                class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg shadow-lg transition">Deposit</button>
+      </div>
+
+      <!-- Withdraw -->
+      <div class="bg-white/20 backdrop-blur-lg shadow-2xl rounded-3xl p-6 text-center">
+        <h3 class="text-2xl font-bold mb-4 text-red-600">Withdraw</h3>
+        <input type="number" id="withdrawAmount" placeholder="Enter amount" 
+               class="w-full p-3 rounded-lg border border-white/30 bg-white/20 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-red-400 outline-none mb-4">
+        <button onclick="withdraw()" 
+                class="bg-red-600 hover:bg-red-700 text-white px-6 py-2 rounded-lg shadow-lg transition">Withdraw</button>
+      </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="max-w-5xl mx-auto mt-12">
+      <h3 class="text-2xl font-bold mb-4 text-indigo-800">Transaction History</h3>
+      <div class="overflow-x-auto rounded-2xl shadow-xl">
+        <table class="min-w-full bg-white/20 backdrop-blur-lg rounded-2xl">
           <thead class="bg-indigo-700 text-white">
             <tr>
               <th class="py-3 px-6 text-left">Date</th>
@@ -48,16 +68,25 @@
               <th class="py-3 px-6 text-left">Balance</th>
             </tr>
           </thead>
-          <tbody id="transactionTable" class="text-gray-700">
+          <tbody id="transactionTable" class="text-white/90">
           </tbody>
         </table>
       </div>
     </div>
   </section>
-  <footer class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white text-center py-6 shadow-inner">
+
+  <!-- Footer -->
+  <footer class="bg-gradient-to-r from-indigo-700 to-purple-700 text-white text-center py-6 mt-12 shadow-inner">
     <p>© 2025 MyBank. All rights reserved.</p>
   </footer>
+
+  <!-- Scripts -->
   <script>
+    // Load user name
+    const userData = JSON.parse(localStorage.getItem("userData"));
+    const userName = userData?.Name || "User";
+    document.getElementById("userName").textContent = userName;
+
     let balance = 0;
 
     function addTransaction(type, amount) {
@@ -65,13 +94,14 @@
       const row = document.createElement("tr");
 
       row.innerHTML = `
-        <td class="py-2 px-6">${new Date().toLocaleString()}</td>
-        <td class="py-2 px-6">${type}</td>
-        <td class="py-2 px-6">₹${amount}</td>
-        <td class="py-2 px-6">₹${balance}</td>
+        <td class="py-2 px-6 text-black">${new Date().toLocaleString()}</td>
+        <td class="py-2 px-6 text-black">${type}</td>
+        <td class="py-2 px-6 text-black">₹${amount}</td>
+        <td class="py-2 px-6 text-black">₹${balance}</td>
       `;
 
       table.prepend(row); // latest first
+      document.getElementById("balance").textContent = `₹${balance}`;
     }
 
     function deposit() {
@@ -79,6 +109,8 @@
       if (amount > 0) {
         balance += amount;
         addTransaction("Deposit", amount);
+      } else {
+        alert("⚠️ Enter a valid amount");
       }
       document.getElementById("depositAmount").value = "";
     }
@@ -89,10 +121,25 @@
         balance -= amount;
         addTransaction("Withdraw", amount);
       } else {
-        alert("Insufficient balance!");
+        alert("❌ Insufficient balance or invalid amount");
       }
       document.getElementById("withdrawAmount").value = "";
     }
+
+    function logout() {
+      alert("Logging out...");
+      window.location.href = "login.html";
+    }
   </script>
+
+  <style>
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 1.2s ease-out forwards;
+    }
+  </style>
 </body>
 </html>
